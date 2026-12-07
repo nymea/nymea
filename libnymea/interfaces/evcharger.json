@@ -1,10 +1,19 @@
 {
-    "description": "An interface for chargers such as AC / DC electrical vehicle chargers. Extends the power interface for charging/not charging an electric vehicle.",
-    "extends": ["power"],
+    "description": "An interface for chargers such as AC / DC electrical vehicle chargers. Extends the power interface for charging/not charging an electric vehicle. Optional accessMode describes charging access: free requires no nymea authorization, rfid requires authorization through the RFID experience or app, and internal leaves authorization to the charger. An absent accessMode means free. Implementations declare their supported subset and may expose a writable action for changing mode only while unplugged. Configurable modes are persisted per Thing; free does not override charging settings or energy management. Reader availability and tag inventory never change the selected mode.",
+    "extends": [
+        "power"
+    ],
     "states": [
         {
             "name": "pluggedIn",
             "type": "bool",
+            "optional": true
+        },
+        {
+            "name": "accessMode",
+            "type": "QString",
+            "possibleValues": "any",
+            "writable": true,
             "optional": true
         }
     ]

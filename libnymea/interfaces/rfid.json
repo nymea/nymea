@@ -1,5 +1,5 @@
 {
-    "description": "Devices that read RFID/NFC tags. A reader emits tagDetected with the raw code. The RFID experience is the external authority and updates authorizedUsername/authorizedDisplayName/authorizedTagHash to reflect the current accepted identity. authorizedTagHash contains a hash, never the raw code. After deciding, the experience invokes tagAccepted or tagRejected to drive reader feedback (e.g. LED/beep). Devices may optionally provide a writable rfidEnrollmentActive state. Setting it to true arms the next scan for enrollment, which must not authorize a session; tagAccepted or tagRejected ends enrollment mode.",
+    "description": "Devices that read RFID/NFC tags. A reader emits tagDetected with the raw code. The RFID experience is the external authority and updates authorizedUsername/authorizedDisplayName/authorizedTagHash to reflect the current accepted identity. authorizedTagHash contains a hash, never the raw code. After deciding, the experience invokes tagAccepted or tagRejected to drive reader feedback (e.g. LED/beep). Devices may optionally provide a writable rfidEnrollmentActive state. Setting it to true arms the next scan for enrollment, which must not authorize a session; tagAccepted or tagRejected ends enrollment mode. Optional rfidEnrollmentAvailable reports whether enrollment can currently start, considering access mode, reader readiness and occupancy. Consumers must revalidate on request. On chargers, ordinary scans are ignored unless evcharger.accessMode is rfid; explicit enrollment may still be supported in free mode. Internal mode does not use nymea enrollment or authorization.",
     "states": [
         {
             "name": "authorizedUsername",
@@ -23,6 +23,11 @@
             "name": "rfidEnrollmentActive",
             "type": "bool",
             "writable": true,
+            "optional": true
+        },
+        {
+            "name": "rfidEnrollmentAvailable",
+            "type": "bool",
             "optional": true
         }
     ],

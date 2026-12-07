@@ -3220,6 +3220,7 @@
             "o:maxValue": "Variant",
             "o:minValue": "Variant",
             "o:readOnly": "Bool",
+            "o:stateTypeId": "Uuid",
             "o:stepSize": "Double",
             "o:unit": "$ref:Unit",
             "r:id": "Uuid",

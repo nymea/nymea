@@ -298,7 +298,7 @@ void PluginMetadata::parse(const QJsonObject &jsonObject)
             }
 
             // Read settings
-            QPair<bool, QList<ParamType> > settingsTypesVerification = parseParamTypes(thingClassObject.value("settingsTypes").toArray());
+            QPair<bool, QList<ParamType> > settingsTypesVerification = parseParamTypes(thingClassObject.value("settingsTypes").toArray(), true);
             if (!settingsTypesVerification.first) {
                 hasError = true;
             } else {
@@ -768,6 +768,20 @@ void PluginMetadata::parse(const QJsonObject &jsonObject)
                 browserItemActionTypes.append(actionType);
             }
 
+            // A setting association replaces its editor with a writable state control.
+            // It does not imply identical value types or automatic synchronization.
+            foreach (const ParamType &settingType, thingClass.settingsTypes()) {
+                if (settingType.stateTypeId().isNull())
+                    continue;
+                const StateType stateType = stateTypes.findById(StateTypeId(settingType.stateTypeId()));
+                if (!stateType.isValid() || !stateType.writable()
+                        || actionTypes.findById(ActionTypeId(settingType.stateTypeId())).id().isNull()) {
+                    m_validationErrors.append("Thing class \"" + thingClass.name() + "\" setting \""
+                                              + settingType.name() + "\" must reference a writable state in the same Thing class.");
+                    hasError = true;
+                }
+            }
+
             // Read interfaces
             QStringList interfaces;
             foreach (const QJsonValue &value, thingClassObject.value("interfaces").toArray()) {
@@ -1161,7 +1175,7 @@ QPair<QStringList, QStringList> PluginMetadata::verifyFields(const QStringList &
     return QPair<QStringList, QStringList>(missingFields, unknownFields);
 }
 
-QPair<bool, ParamTypes> PluginMetadata::parseParamTypes(const QJsonArray &array)
+QPair<bool, ParamTypes> PluginMetadata::parseParamTypes(const QJsonArray &array, bool allowStateAssociation)
 {
     bool hasErrors = false;
     int index = 0;
@@ -1214,6 +1228,16 @@ QPair<bool, ParamTypes> PluginMetadata::parseParamTypes(const QJsonArray &array)
         }
         ParamType paramType(paramTypeId, paramName, t, defaultValue);
         paramType.setDisplayName(pt.value("displayName").toString());
+
+        if (pt.contains("stateTypeId")) {
+            const QUuid stateTypeId(pt.value("stateTypeId").toString());
+            if (!allowStateAssociation || stateTypeId.isNull()) {
+                m_validationErrors.append("Param type \"" + paramName + "\" has an invalid stateTypeId association; only Thing settings may reference a non-null state UUID.");
+                hasErrors = true;
+            } else {
+                paramType.setStateTypeId(stateTypeId);
+            }
+        }
 
         // Set allowed values
         QVariantList allowedValues;

@@ -47,6 +47,7 @@ class LIBNYMEA_EXPORT ParamType
     Q_PROPERTY(Types::InputType inputType READ inputType WRITE setInputType USER true)
     Q_PROPERTY(Types::Unit unit READ unit WRITE setUnit USER true)
     Q_PROPERTY(bool readOnly READ readOnly WRITE setReadOnly USER true)
+    Q_PROPERTY(QUuid stateTypeId READ stateTypeId WRITE setStateTypeId USER true)
 
 public:
     ParamType() = default;
@@ -93,6 +94,9 @@ public:
     bool readOnly() const;
     void setReadOnly(const bool &readOnly);
 
+    QUuid stateTypeId() const;
+    void setStateTypeId(const QUuid &stateTypeId);
+
     bool isValid() const;
 
     static QStringList typeProperties();
@@ -112,6 +116,7 @@ private:
     Types::Unit m_unit = Types::UnitNone;
     QVariantList m_allowedValues;
     bool m_readOnly = false;
+    QUuid m_stateTypeId;
 };
 
 class ParamTypes : public QList<ParamType>

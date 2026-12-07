@@ -54,7 +54,7 @@ public:
 
 private:
     void parse(const QJsonObject &jsonObject);
-    QPair<bool, ParamTypes> parseParamTypes(const QJsonArray &array);
+    QPair<bool, ParamTypes> parseParamTypes(const QJsonArray &array, bool allowStateAssociation = false);
     QPair<QStringList, QStringList> verifyFields(const QStringList &possibleFields, const QStringList &mandatoryFields, const QJsonObject &value);
     QPair<bool, Types::Unit> loadAndVerifyUnit(const QString &unitString);
     QPair<bool, Types::InputType> loadAndVerifyInputType(const QString &inputType);

@@ -1,3 +1,23 @@
+nymea (1.18.0) resolute; urgency=medium
+
+  [ Simon Stürz ]
+  * WIP: NetworkDeviceDiscovery: Improve network discovery speed for
+    larger ne…
+  * Add influxdb to backup
+  * Update usermanager and add RFID interface
+  * Zigbee: Reenable TI backend for Qt6 based builds and keep it
+    optional
+  * Configuration: Fuse data storage with settings storage
+  * Server: Update default server port usage
+  * Server: Add internal webserver websocket forwarding support
+  * WebServer: Add optional webserver proxy configuration
+  * FactoryReset: Introduce external factory reset mechanism
+  * Network: Add networkd backend support
+  * Add the possibility to set product information
+  * Fix LogFetchJob duplicate completion and memory leak
+
+ -- jenkins <developer@nymea.io>  Wed, 09 Dec 2026 13:40:48 +0100
+
 nymea (1.16.2) resolute; urgency=medium
 
 

@@ -217,6 +217,18 @@ bool ParamType::isValid() const
     return !m_id.isNull() && !m_name.isEmpty() && m_type != QMetaType::UnknownType;
 }
 
+/*! Returns the writable state associated with this setting for presentation, or a null UUID. */
+QUuid ParamType::stateTypeId() const
+{
+    return m_stateTypeId;
+}
+
+/*! Associates this setting with a writable state. Plugins remain responsible for value conversion and persistence. */
+void ParamType::setStateTypeId(const QUuid &stateTypeId)
+{
+    m_stateTypeId = stateTypeId;
+}
+
 /*! Returns a list of all valid JSON properties a ParamType JSON definition can have. */
 QStringList ParamType::typeProperties()
 {
@@ -231,7 +243,8 @@ QStringList ParamType::typeProperties()
                          << "maxValue"
                          << "stepSize"
                          << "allowedValues"
-                         << "readOnly";
+                         << "readOnly"
+                         << "stateTypeId";
 }
 
 /*! Returns a list of mandatory JSON properties a ParamType JSON definition must have. */

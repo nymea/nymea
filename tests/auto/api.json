@@ -1,4 +1,4 @@
-10.0
+10.1
 {
     "enums": {
         "BasicType": [
@@ -375,7 +375,10 @@
             "UserErrorBadPassword",
             "UserErrorTokenNotFound",
             "UserErrorPermissionDenied",
-            "UserErrorInconsistantScopes"
+            "UserErrorInconsistantScopes",
+            "UserErrorInventoryItemNotFound",
+            "UserErrorDuplicateInventoryItem",
+            "UserErrorInvalidInventoryItem"
         ],
         "ValueOperator": [
             "ValueOperatorEquals",
@@ -3217,6 +3220,7 @@
             "o:maxValue": "Variant",
             "o:minValue": "Variant",
             "o:readOnly": "Bool",
+            "o:stateTypeId": "Uuid",
             "o:stepSize": "Double",
             "o:unit": "$ref:Unit",
             "r:id": "Uuid",

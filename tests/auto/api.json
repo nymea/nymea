@@ -3489,6 +3489,9 @@
             "id": "String",
             "port": "Uint",
             "publicFolder": "String",
+            "r:o:proxyPathPrefix": "String",
+            "r:o:proxyPort": "Uint",
+            "r:o:proxySslEnabled": "Bool",
             "sslEnabled": "Bool"
         },
         "WiredNetworkDevice": {
